@@ -559,6 +559,7 @@ def import_glb(path, texture_directory=None):
                     if 'COLOR_0' in extra:
                         colors = [om.MColor(tuple(row) if len(row) == 4 else tuple(row) + (1.,)) for row in extra['COLOR_0']]
                         fn.setVertexColors(colors, list(range(len(points))))
+                        cmds.setAttr(shape + '.materialBlend', 3)  # Multiply vertex colors with textured material.
                         # White vertex colors must not replace the textured material
                         # in Maya's viewport. Preserve nonwhite colors for display.
                         cmds.setAttr(shape + '.displayColors', any(any(abs(c - 1) > 1e-6 for c in row[:3]) for row in extra['COLOR_0']))
